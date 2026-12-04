@@ -1,0 +1,55 @@
+
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: taskflow-backend
+  namespace: taskflow
+  labels:
+    app: taskflow-backend
+
+spec:
+  replicas: 1
+
+  selector:
+    matchLabels:
+      app: taskflow-backend
+
+  template:
+    metadata:
+      labels:
+        app: taskflow-backend
+
+    spec:
+      containers:
+        - name: backend
+          image: ghcr.io/jayyidjidan/taskflow-backend:sha-d76dd1f9c9dd7555430af055c50aca4c8f4f190b
+
+          ports:
+            - containerPort: 3000
+              name: http
+
+          env:
+            - name: NODE_ENV
+              value: "production"
+
+          readinessProbe:
+            httpGet:
+              path: /health
+              port: 3000
+            initialDelaySeconds: 5
+            periodSeconds: 10
+
+          livenessProbe:
+            httpGet:
+              path: /health
+              port: 3000
+            initialDelaySeconds: 15
+            periodSeconds: 20
+
+          resources:
+            requests:
+              cpu: 100m
+              memory: 128Mi
+            limits:
+              cpu: 500m
+              memory: 256Mi

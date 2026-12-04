@@ -1,0 +1,52 @@
+
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: taskflow-frontend
+  namespace: taskflow
+  labels:
+    app: taskflow-frontend
+
+spec:
+  replicas: 1
+
+  selector:
+    matchLabels:
+      app: taskflow-frontend
+
+  template:
+    metadata:
+      labels:
+        app: taskflow-frontend
+
+    spec:
+      containers:
+        - name: frontend
+          image: ghcr.io/jayyidjidan/taskflow-frontend:sha-d76dd1f9c9dd7555430af055c50aca4c8f4f190b
+
+          ports:
+            - containerPort: 80
+              name: http
+
+          readinessProbe:
+            httpGet:
+              path: /
+              port: 80
+            initialDelaySeconds: 5
+            periodSeconds: 10
+
+          livenessProbe:
+            httpGet:
+              path: /
+              port: 80
+            initialDelaySeconds: 15
+            periodSeconds: 20
+
+          resources:
+            requests:
+              cpu: 50m
+              memory: 64Mi
+            limits:
+              cpu: 250m
+              memory: 128Mi
+
