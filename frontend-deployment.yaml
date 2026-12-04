@@ -22,7 +22,7 @@ spec:
     spec:
       containers:
         - name: frontend
-          image: ghcr.io/jayyidjidan/taskflow-frontend:sha-d76dd1f9c9dd7555430af055c50aca4c8f4f190b
+          image: ghcr.io/jayyidjidan/taskflow-frontend:sha-cd64998f7b224bcd2d376dc95f23cf02df9f3c3a
 
           ports:
             - containerPort: 80
